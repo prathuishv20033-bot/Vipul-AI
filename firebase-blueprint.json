@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "Policy": {
+      "title": "Policy",
+      "description": "Insurance policy details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "policyNumber": { "type": "string" },
+        "insurerName": { "type": "string" },
+        "policyType": { "type": "string" },
+        "sumInsured": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "policyNumber", "insurerName", "policyType", "sumInsured", "expiryDate", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Chat message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "content", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "policies/{policyId}": {
+      "schema": { "$ref": "#/entities/Policy" },
+      "description": "User's insurance policies"
+    },
+    "messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "User's chat messages"
+    }
+  }
+}
